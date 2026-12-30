@@ -39,7 +39,9 @@ data class AppPreferences(
     val dailySummaryMinute: Int = 0,
     val strictForegroundMonitorEnabled: Boolean = false,
     val fallbackWhenDetectionWeak: Boolean = false,
-    val lastSyncedDayKey: String = ""
+    val lastSyncedDayKey: String = "",
+    val estSavedMinMinutes: Int = 10,
+    val estSavedMaxMinutes: Int = 15
 ) {
     val hasUserPin: Boolean get() = userPinCiphertext.isNotBlank()
     val hasTrustedPin: Boolean get() = trustedPinCiphertext.isNotBlank()
@@ -72,6 +74,8 @@ class PreferencesRepository(private val context: Context) {
         val STRICT_FGS = booleanPreferencesKey("strict_fgs")
         val FALLBACK_WEAK_DETECT = booleanPreferencesKey("fallback_weak_detect")
         val LAST_SYNCED_DAY = stringPreferencesKey("last_synced_day")
+        val EST_SAVED_MIN = intPreferencesKey("est_saved_min")
+        val EST_SAVED_MAX = intPreferencesKey("est_saved_max")
     }
 
     val preferencesFlow: Flow<AppPreferences> = context.reelGuardDataStore.data.map { p ->
@@ -99,7 +103,9 @@ class PreferencesRepository(private val context: Context) {
             dailySummaryMinute = p[Keys.SUMMARY_MIN] ?: 0,
             strictForegroundMonitorEnabled = p[Keys.STRICT_FGS] ?: false,
             fallbackWhenDetectionWeak = p[Keys.FALLBACK_WEAK_DETECT] ?: false,
-            lastSyncedDayKey = p[Keys.LAST_SYNCED_DAY] ?: ""
+            lastSyncedDayKey = p[Keys.LAST_SYNCED_DAY] ?: "",
+            estSavedMinMinutes = p[Keys.EST_SAVED_MIN] ?: 10,
+            estSavedMaxMinutes = p[Keys.EST_SAVED_MAX] ?: 15
         )
     }
 
@@ -111,6 +117,15 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setAccessibilityDisclosureAccepted(accepted: Boolean) {
         context.reelGuardDataStore.edit { it[Keys.ACCESSIBILITY_DISCLOSURE_ACCEPTED] = accepted }
+    }
+
+    suspend fun setEstimatedSessionRange(minMinutes: Int, maxMinutes: Int) {
+        val safeMin = minMinutes.coerceIn(1, 60)
+        val safeMax = maxMinutes.coerceAtLeast(safeMin).coerceAtMost(90)
+        context.reelGuardDataStore.edit {
+            it[Keys.EST_SAVED_MIN] = safeMin
+            it[Keys.EST_SAVED_MAX] = safeMax
+        }
     }
 
     suspend fun setResetTime(hour: Int, minute: Int) {

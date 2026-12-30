@@ -108,6 +108,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun setEstimatedSessionRange(minMinutes: Int, maxMinutes: Int) {
+        viewModelScope.launch {
+            repo.prefs.setEstimatedSessionRange(minMinutes, maxMinutes)
+        }
+    }
+
     fun updateRule(rule: LimitRuleEntity) {
         viewModelScope.launch {
             repo.updateRule(rule)

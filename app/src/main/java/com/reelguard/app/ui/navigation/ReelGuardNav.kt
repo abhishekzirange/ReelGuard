@@ -260,7 +260,10 @@ fun ReelGuardRoot(viewModel: MainViewModel) {
                 UsageHistoryScreen(
                     events = events,
                     snapshots = snapshots,
-                    dateCalc = viewModel.dateCalc
+                    dateCalc = viewModel.dateCalc,
+                    estSavedMinMinutes = prefs.estSavedMinMinutes,
+                    estSavedMaxMinutes = prefs.estSavedMaxMinutes,
+                    onChangeEstRange = { lo, hi -> viewModel.setEstimatedSessionRange(lo, hi) }
                 )
             }
             composable(Routes.STATS) {

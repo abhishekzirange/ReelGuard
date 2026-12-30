@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download Pacehold Beta — Android (v1.0.0)</title>
-  <meta name="description" content="Download Pacehold v1.0.0 beta APKs for Android 10+. 100% offline, zero ads, zero internet permission." />
+  <title>Download Pacehold Beta — Android (v1.0.1)</title>
+  <meta name="description" content="Download Pacehold v1.0.1 beta APKs for Android 10+. 100% offline, zero ads, zero internet permission." />
   <style>
     :root {
       --bg: #0D1115;
@@ -16,7 +16,6 @@
       --subtle: #687785;
       --accent: #6CC4AE;
       --accent-dim: #162C27;
-      --rose: #D16B73;
       --amber: #D99B43;
     }
     * { box-sizing: border-box; }
@@ -27,118 +26,59 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .wrap {
-      max-width: 780px;
-      margin: 0 auto;
-      padding: 40px 20px 64px;
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 18px;
-    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 40px 20px 64px; }
+    .header { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
     .logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 16px;
-      background: #101920;
-      border: 1px solid rgba(108, 196, 174, 0.35);
-      display: grid;
-      place-items: center;
-      flex-shrink: 0;
+      width: 58px; height: 58px; border-radius: 16px; background: #101920;
+      border: 1px solid rgba(108, 196, 174, 0.35); display: grid; place-items: center; flex-shrink: 0;
     }
     h1 { margin: 0; font-size: 30px; letter-spacing: -0.02em; }
     .tagline { color: var(--accent); font-weight: 600; font-size: 15px; }
-    .lead { color: var(--muted); font-size: 16px; margin: 12px 0 24px; }
-    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .lead { color: var(--muted); font-size: 16px; margin: 12px 0 20px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
     .badge {
-      padding: 5px 11px;
-      border-radius: 999px;
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      color: var(--text);
+      padding: 5px 11px; border-radius: 999px; background: var(--elevated);
+      border: 1px solid var(--border); font-size: 12px; color: var(--text);
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 22px; margin-bottom: 16px;
     }
     .card.primary { border-color: rgba(108, 196, 174, 0.55); }
     .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 8px;
     }
     h2 { margin: 0; font-size: 19px; }
     .tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--accent-dim);
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
+      font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: var(--accent-dim); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em;
     }
-    .tag.warn {
-      background: #2C2214;
-      color: var(--amber);
-    }
+    .tag.warn { background: #2C2214; color: var(--amber); }
     p, li { color: var(--muted); font-size: 14px; }
     ul, ol { padding-left: 20px; margin: 10px 0 14px; }
     .btn {
-      display: inline-block;
-      background: var(--accent);
-      color: var(--bg);
-      padding: 13px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 15px;
-      margin-top: 6px;
+      display: inline-block; background: var(--accent); color: var(--bg);
+      padding: 13px 22px; border-radius: 12px; text-decoration: none;
+      font-weight: 700; font-size: 15px; margin-top: 6px;
     }
     .btn.outline {
-      background: transparent;
-      color: var(--accent);
+      background: transparent; color: var(--accent);
       border: 1px solid rgba(108, 196, 174, 0.55);
     }
     .meta {
-      margin-top: 10px;
-      font-size: 12px;
-      color: var(--subtle);
-      word-break: break-all;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-top: 10px; font-size: 12px; color: var(--subtle);
+      word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .note {
-      background: var(--elevated);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--amber);
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 18px;
+      background: var(--elevated); border: 1px solid var(--border);
+      border-left: 3px solid var(--amber); border-radius: 12px;
+      padding: 14px 16px; font-size: 13px; color: var(--muted); margin-top: 18px;
     }
-    code {
-      color: var(--text);
-      background: #1C242D;
-      padding: 1px 5px;
-      border-radius: 5px;
-      font-size: 12.5px;
-    }
+    code { color: var(--text); background: #1C242D; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
     footer {
-      margin-top: 32px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
+      margin-top: 32px; padding-top: 18px; border-top: 1px solid var(--border);
+      font-size: 13px; color: var(--muted);
     }
     footer a { color: var(--accent); }
   </style>
@@ -154,18 +94,27 @@
         </svg>
       </div>
       <div>
-        <h1>Pacehold Beta (v1.0.0)</h1>
+        <h1>Pacehold Beta (v1.0.1)</h1>
         <div class="tagline">Hold your pace. Keep your day.</div>
       </div>
     </div>
 
-    <p class="lead">Direct download page for beta testers on Android 10–16 (API 29–36). Each compact APK is only <strong>2.9 MB</strong>, requires no login, has zero ads, and declares <strong>zero <code>INTERNET</code> permission</strong>.</p>
+    <p class="lead">Direct download page for beta testers on Android 10–16 (API 29–36). Compact (~3 MB) R8-optimized APKs, no login, zero ads, and <strong>zero <code>INTERNET</code> permission</strong>.</p>
 
     <div class="badges">
-      <span class="badge">v1.0.0 Beta</span>
-      <span class="badge">2.9 MB R8 Optimized</span>
+      <span class="badge">v1.0.1 Beta</span>
+      <span class="badge">~3 MB Optimized</span>
       <span class="badge">Zero INTERNET</span>
       <span class="badge">Android 10+</span>
+    </div>
+
+    <div class="card">
+      <h2>What's New in v1.0.1</h2>
+      <ul>
+        <li><strong>Usage History Summary Tab:</strong> Replaces long repetitive event lists with grouped per-day, per-app summary cards.</li>
+        <li><strong>Honest Estimated Time Saved:</strong> Rapid repeated retries within 10 minutes count as <strong>1 resisted impulse</strong> (override episodes excluded). Default <strong>10–15m</strong> per resisted impulse — customizable to 5–10m, 10–15m, or 15–20m.</li>
+        <li><strong>In-Place Upgrade:</strong> Installs right over v1.0.0 beta without losing your history, limits, or PIN.</li>
+      </ul>
     </div>
 
     <div class="card primary">
@@ -173,9 +122,9 @@
         <h2>Pacehold Lite — Recommended Easy Install</h2>
         <span class="tag">Play Protect-Safe</span>
       </div>
-      <p>Installs smoothly with <strong>Google Play Protect ON</strong> because it excludes AccessibilityService and Overlay permissions. Best for testing screen time tracking, daily limits, notifications, PIN security, history, stats, streaks, and manual Shorts/Reels logging.</p>
-      <a class="btn" href="downloads/Pacehold-Lite-v1.0.0-beta.apk" download>Download Pacehold Lite (2.9 MB)</a>
-      <div class="meta">Package: com.pacehold.app.lite · SHA-256: 523f8762e43263b296adbe690220de4aac821ba9761ebeb96cf130d05ceba86b</div>
+      <p>Installs smoothly with <strong>Google Play Protect ON</strong> (no AccessibilityService or Overlay permissions). Best for testing screen time tracking, daily limits, notifications, PIN security, grouped history summaries, stats, streaks, and manual Shorts/Reels logging.</p>
+      <a class="btn" href="downloads/Pacehold-Lite-v1.0.1-beta.apk" download>Download Pacehold Lite v1.0.1 (2.9 MB)</a>
+      <div class="meta">Package: com.pacehold.app.lite · SHA-256: ede4ca4e5b025d85395d35899dc8d4f38b7f9a2ee3fd3ca02a2e6098d3b8e36e</div>
     </div>
 
     <div class="card">
@@ -184,22 +133,21 @@
         <span class="tag warn">Uses AccessibilityService</span>
       </div>
       <p>Includes everything in Lite <strong>plus</strong> best-effort automatic YouTube Shorts / Instagram Reels detection, Mode B short-video-only interruption, Mode A whole-app blocking, and the breathing cooldown restriction screen.</p>
-      <a class="btn outline" href="downloads/Pacehold-Full-v1.0.0-beta.apk" download>Download Pacehold Full (2.9 MB)</a>
-      <div class="meta">Package: com.pacehold.app · SHA-256: a10c71f2771f2ed2f3fef1e8589a9c7f1411919b370af9ff2940e0fecc46d11f</div>
+      <a class="btn outline" href="downloads/Pacehold-Full-v1.0.1-beta.apk" download>Download Pacehold Full v1.0.1 (3.0 MB)</a>
+      <div class="meta">Package: com.pacehold.app · SHA-256: ee85288936732245c40e57c3931cfc4d531f4043d093505c7fdff5451a17006c</div>
       <div class="note">
-        <strong>Sideload note (India / Play Protect):</strong> Google Play Protect's Enhanced Fraud Protection blocks sideloaded APKs outside the Play Store that include <code>AccessibilityService</code>. For testing <strong>Pacehold Full</strong>, install via USB ADB (<code>adb install -r Pacehold-Full-v1.0.0-beta.apk</code>), or temporarily pause Play Protect only while installing and turn it back ON immediately afterward. On Android 13+, you may also need <em>App Info → ⋮ → Allow restricted settings</em> before enabling Accessibility.
+        <strong>Sideload note (India / Play Protect):</strong> Google Play Protect blocks sideloaded APKs outside the Play Store that include <code>AccessibilityService</code>. Install <strong>Pacehold Full</strong> via USB ADB (<code>adb install -r Pacehold-Full-v1.0.1-beta.apk</code>), or temporarily pause Play Protect only while installing and turn it back ON immediately afterward.
       </div>
     </div>
 
     <div class="card">
       <h2>How to Test &amp; Send Feedback</h2>
       <ol>
-        <li>Download the APK above and allow <em>Install unknown apps</em> if prompted.</li>
-        <li>Open Pacehold, grant <strong>Usage Access</strong> (plus <strong>Accessibility</strong> on Full) and <strong>Notifications</strong>.</li>
-        <li>Use it normally for the next few weeks — set daily limits for YouTube/Instagram, try the 4–6 digit PIN &amp; cooldown screen, and check the OEM Battery Guide if your phone (Xiaomi/Realme/Vivo/Samsung) kills background tracking.</li>
-        <li>Report bugs, device model, Android version, and honest feedback to <a href="mailto:abhishekzirange@gmail.com?subject=Pacehold%20Beta%20Feedback" style="color:#6CC4AE;">abhishekzirange@gmail.com</a>.</li>
+        <li>Download and install (or upgrade right over v1.0.0 beta).</li>
+        <li>Open <strong>History → Summary</strong> to see grouped per-app impulse cards and tune your average session assumption (5–10m, 10–15m, or 15–20m).</li>
+        <li>Send feedback (phone model + Android version) to <a href="mailto:abhishekzirange@gmail.com?subject=Pacehold%20v1.0.1%20Feedback" style="color:#6CC4AE;">abhishekzirange@gmail.com</a>.</li>
       </ol>
-      <p><strong>Beta signing note:</strong> These test APKs are signed with a temporary debug test key so you can install them before Play Store launch. When the final Google Play release goes live, uninstall the beta before installing from Google Play.</p>
+      <p><strong>Beta signing note:</strong> Signed with a temporary Android Debug test key for pre-Play-Store testing. Uninstall the beta before installing the final Google Play release.</p>
     </div>
 
     <footer>
