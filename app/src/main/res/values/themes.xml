@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ReelGuard" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A0D12</item>
+        <item name="android:statusBarColor">#0A0D12</item>
+        <item name="android:navigationBarColor">#0A0D12</item>
+    </style>
+
+    <style name="Theme.ReelGuard.Blocker" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#080A0F</item>
+        <item name="android:statusBarColor">#080A0F</item>
+        <item name="android:navigationBarColor">#080A0F</item>
+    </style>
+</resources>
