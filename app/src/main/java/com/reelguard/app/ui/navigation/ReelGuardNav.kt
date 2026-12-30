@@ -125,7 +125,7 @@ fun ReelGuardRoot(viewModel: MainViewModel) {
                                 Routes.STATS -> "Statistics"
                                 Routes.STREAK -> "Discipline Streak"
                                 Routes.PERMISSIONS -> "Permissions"
-                                else -> "ReelGuard"
+                                else -> "Pacehold"
                             }
                         )
                     },
@@ -190,6 +190,8 @@ fun ReelGuardRoot(viewModel: MainViewModel) {
             composable(Routes.PERMISSIONS) {
                 PermissionWizardScreen(
                     permissions = permissions,
+                    accessibilityDisclosureAccepted = prefs.accessibilityDisclosureAccepted,
+                    onAcceptAccessibilityDisclosure = { viewModel.setAccessibilityDisclosureAccepted(true) },
                     onRefresh = { viewModel.refreshAll() },
                     onContinueToDashboard = {
                         viewModel.completeOnboarding()

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pacehold — Privacy Policy</title>
+  <style>
+    :root {
+      --bg: #0D1115;
+      --surface: #141A21;
+      --border: #26303B;
+      --text: #EBF0F2;
+      --muted: #9AA7B2;
+      --accent: #6CC4AE;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-top: 20px;
+    }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    h2 { margin: 0 0 10px; font-size: 18px; color: var(--accent); }
+    p, li { color: var(--muted); font-size: 15px; }
+    .tag { color: var(--accent); font-weight: 600; margin-bottom: 18px; }
+    code { color: var(--text); background: #1C242D; padding: 2px 6px; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Pacehold Privacy Policy</h1>
+    <div class="tag">Hold your pace. Keep your day. · Effective December 30, 2026</div>
+    <p>Pacehold (<code>com.pacehold.app</code> and <code>com.pacehold.app.lite</code>) is built to be strictly offline and private. This policy explains exactly what data the app accesses on your Android device and how it is protected.</p>
+
+    <div class="card">
+      <h2>1. Zero Internet &amp; Zero Data Collection</h2>
+      <ul>
+        <li>Pacehold does <strong>not</strong> request the <code>android.permission.INTERNET</code> permission.</li>
+        <li>We do <strong>not</strong> operate cloud servers, user accounts, advertising SDKs, or third-party analytics trackers.</li>
+        <li>Your usage history, limits, streaks, and restriction events stay strictly inside the local database on your phone.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>2. Permissions Used (On-Device Only)</h2>
+      <ul>
+        <li><strong>Usage Access (<code>PACKAGE_USAGE_STATS</code>):</strong> Reads foreground app durations and open counts to display daily screen time and enforce limits.</li>
+        <li><strong>AccessibilityService API (Full edition only):</strong> Used solely on-device to detect foreground app switches, supported short-video screens (such as YouTube Shorts and Instagram Reels), and scroll transitions to estimate sessions and enforce your self-chosen limits. Pacehold is <em>not</em> an accessibility tool for disabilities. It never reads passwords, keystrokes, private messages, banking apps, or audio, and never transmits screen data anywhere.</li>
+        <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>, Full edition only, optional):</strong> Used only to show an optional interruption banner when Android delays launching the full-screen limit screen.</li>
+        <li><strong>Notifications (<code>POST_NOTIFICATIONS</code>):</strong> Sends threshold alerts (75%/90%), break reminders, and evening discipline summaries.</li>
+        <li><strong>Foreground Service (<code>FOREGROUND_SERVICE_SPECIAL_USE</code>, opt-in):</strong> Runs only if you explicitly enable the optional low-power background monitor in Settings.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>3. PIN Security &amp; Backups</h2>
+      <p>Your 4–6 digit PIN (and optional Trusted Person's PIN) is salted and hashed using <code>PBKDF2WithHmacSHA256</code> and encrypted with a hardware-backed <code>AndroidKeyStore</code> AES-256-GCM key. Plaintext PINs are never stored or logged. Automatic Android cloud backups are disabled (<code>android:allowBackup="false"</code>).</p>
+    </div>
+
+    <div class="card">
+      <h2>4. Data Deletion &amp; Control</h2>
+      <p>You can clear all tracked history anytime in <strong>Settings → Clear Data</strong>, revoke any Android permission in system settings, or uninstall Pacehold to permanently remove all local data.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Note on Future Purchases</h2>
+      <p>This version does not integrate Google Play Billing. If a future version introduces a permanent one-time Pro unlock, payment processing will be handled solely by Google Play and this Privacy Policy and the Play Data Safety section will be updated accordingly.</p>
+    </div>
+
+    <div class="card">
+      <h2>6. Contact</h2>
+      <p>Developer: Abhishek Zirange<br />
+      Email: <em>Replace with your public support email before publishing on Google Play</em></p>
+    </div>
+  </div>
+</body>
+</html>

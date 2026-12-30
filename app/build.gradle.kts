@@ -7,12 +7,12 @@ plugins {
 
 android {
     namespace = "com.reelguard.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.reelguard.app"
+        applicationId = "com.pacehold.app"
         minSdk = 29
-        targetSdk = 35
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0.0"
 
@@ -48,7 +48,7 @@ android {
             applicationIdSuffix = ".lite"
             versionNameSuffix = "-lite"
             buildConfigField("boolean", "IS_LITE", "true")
-            resValue("string", "app_name", "ReelGuard Lite")
+            resValue("string", "app_name", "Pacehold Lite")
         }
     }
 

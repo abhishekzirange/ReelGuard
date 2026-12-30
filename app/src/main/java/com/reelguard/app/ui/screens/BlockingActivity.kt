@@ -1,10 +1,20 @@
 package com.reelguard.app.ui.screens
 
 import android.content.Intent
+import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -15,15 +25,16 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Block
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.PauseCircleOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -42,6 +53,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -57,13 +69,16 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /**
- * Full-screen restriction & intentional interruption Activity (Screen 8).
- * Enforces cooldown before PIN override, checks max overrides per day, supports Trusted Person PIN,
- * logs every bypass/override attempt to Room, and always offers an instant return to Home.
+ * Full-screen restriction & intentional interruption Activity (Pacehold).
+ * Calm Obsidian aesthetic with gentle breathing ring cooldown before PIN override.
  */
 class BlockingActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
+        )
         super.onCreate(savedInstanceState)
 
         val ruleId = intent.getStringExtra(EXTRA_RULE_ID) ?: "limit"
@@ -74,7 +89,6 @@ class BlockingActivity : ComponentActivity() {
         val limitMinutes = intent.getIntExtra(EXTRA_LIMIT_MINUTES, 30)
         val reason = intent.getStringExtra(EXTRA_REASON) ?: "Daily usage limit reached."
 
-        // Intercept hardware back so user doesn't silently pop back into a blocked app.
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 goHomeAndFinish()
@@ -176,8 +190,9 @@ private fun BlockingScreenContent(
         modifier = Modifier
             .fillMaxSize()
             .background(
-                Brush.verticalGradient(listOf(RgColors.DangerRoseDim.copy(alpha = 0.45f), RgColors.Background))
+                Brush.verticalGradient(listOf(RgColors.DangerRoseDim.copy(alpha = 0.55f), RgColors.Background))
             )
+            .safeDrawingPadding()
             .verticalScroll(rememberScrollState())
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -185,17 +200,22 @@ private fun BlockingScreenContent(
     ) {
         Box(
             modifier = Modifier
-                .size(76.dp)
+                .size(72.dp)
                 .clip(CircleShape)
                 .background(RgColors.DangerRoseDim)
-                .border(2.dp, RgColors.DangerRose, CircleShape),
+                .border(1.5.dp, RgColors.DangerRose.copy(alpha = 0.7f), CircleShape),
             contentAlignment = Alignment.Center
         ) {
-            Icon(Icons.Default.Block, contentDescription = null, tint = RgColors.DangerRose, modifier = Modifier.size(40.dp))
+            Icon(
+                Icons.Default.PauseCircleOutline,
+                contentDescription = null,
+                tint = RgColors.DangerRose,
+                modifier = Modifier.size(38.dp)
+            )
         }
 
-        Spacer(Modifier.height(18.dp))
-        SectionLabel(ruleName.uppercase())
+        Spacer(Modifier.height(16.dp))
+        SectionLabel("PACEHOLD · ${ruleName.uppercase()}")
         Spacer(Modifier.height(6.dp))
         Text(
             text = "Daily Limit Reached",
@@ -211,7 +231,7 @@ private fun BlockingScreenContent(
         )
 
         Spacer(Modifier.height(18.dp))
-        RgCard(borderColor = RgColors.DangerRose.copy(alpha = 0.45f)) {
+        RgCard(borderColor = RgColors.DangerRose.copy(alpha = 0.4f)) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
                 SectionLabel("TIME USED TODAY")
                 Spacer(Modifier.height(4.dp))
@@ -229,7 +249,7 @@ private fun BlockingScreenContent(
             }
         }
 
-        Spacer(Modifier.height(18.dp))
+        Spacer(Modifier.height(20.dp))
         when (step) {
             BlockerStep.LOCKED -> {
                 Button(
@@ -278,7 +298,7 @@ private fun BlockingScreenContent(
                     )
                 } else {
                     Text(
-                        "No PIN configured yet. Set a 4–6 digit PIN in ReelGuard → Security to enable temporary overrides.",
+                        "No PIN configured yet. Set a 4–6 digit PIN in Pacehold → Security to enable temporary overrides.",
                         style = MaterialTheme.typography.bodySmall,
                         color = RgColors.TextMuted,
                         textAlign = TextAlign.Center
@@ -287,21 +307,39 @@ private fun BlockingScreenContent(
             }
 
             BlockerStep.COOLDOWN -> {
+                val infiniteTransition = rememberInfiniteTransition(label = "breath")
+                val scale by infiniteTransition.animateFloat(
+                    initialValue = 0.72f,
+                    targetValue = 1.0f,
+                    animationSpec = infiniteRepeatable(
+                        animation = tween(durationMillis = 3600, easing = FastOutSlowInEasing),
+                        repeatMode = RepeatMode.Reverse
+                    ),
+                    label = "breath_scale"
+                )
                 RgCard(backgroundColor = RgColors.SurfaceElevated) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally, modifier = Modifier.fillMaxWidth()) {
-                        SectionLabel("INTENTIONAL PAUSE")
-                        Spacer(Modifier.height(8.dp))
+                        SectionLabel("HOLD YOUR PACE")
+                        Spacer(Modifier.height(10.dp))
+                        Box(modifier = Modifier.size(132.dp), contentAlignment = Alignment.Center) {
+                            Canvas(modifier = Modifier.fillMaxSize()) {
+                                val r = (size.minDimension / 2f) * scale
+                                drawCircle(color = RgColors.AccentTeal.copy(alpha = 0.14f), radius = r)
+                                drawCircle(color = RgColors.AccentTeal.copy(alpha = 0.65f), radius = r, style = Stroke(width = 4f))
+                            }
+                            Text(
+                                "${cooldownLeft}s",
+                                style = MaterialTheme.typography.displaySmall,
+                                color = RgColors.AccentTeal
+                            )
+                        }
+                        Spacer(Modifier.height(10.dp))
                         Text(
-                            "Take one slow breath.\nIs opening $appLabel worth breaking your discipline streak?",
+                            "Take one slow breath.\nIs opening $appLabel worth breaking your streak?",
                             style = MaterialTheme.typography.titleMedium,
                             textAlign = TextAlign.Center
                         )
-                        Spacer(Modifier.height(14.dp))
-                        Text(
-                            "${cooldownLeft}s",
-                            style = MaterialTheme.typography.displaySmall,
-                            color = RgColors.WarningAmber
-                        )
+                        Spacer(Modifier.height(4.dp))
                         Text("Override unlocks when timer ends", style = MaterialTheme.typography.bodySmall)
                     }
                 }
@@ -312,13 +350,13 @@ private fun BlockingScreenContent(
                     colors = ButtonDefaults.buttonColors(containerColor = RgColors.AccentTeal, contentColor = RgColors.Background),
                     modifier = Modifier.fillMaxWidth().height(50.dp)
                 ) {
-                    Text("Nevermind — Go Home", fontWeight = FontWeight.Bold)
+                    Text("Nevermind — Keep My Day", fontWeight = FontWeight.Bold)
                 }
             }
 
             BlockerStep.PIN_ENTRY -> {
                 Text(
-                    if (trustedMode) "Enter Trusted Person's PIN" else "Enter your ReelGuard PIN",
+                    if (trustedMode) "Enter Trusted Person's PIN" else "Enter your Pacehold PIN",
                     style = MaterialTheme.typography.titleMedium
                 )
                 Spacer(Modifier.height(6.dp))
@@ -354,7 +392,7 @@ private fun BlockingScreenContent(
                     }
                 )
                 Spacer(Modifier.height(8.dp))
-                OutlinedButton(onClick = onGoHome, modifier = Modifier.fillMaxWidth()) {
+                OutlinedButton(onClick = onGoHome, modifier = Modifier.fillMaxWidth().height(48.dp)) {
                     Text("Cancel & Return Home", color = RgColors.TextSecondary)
                 }
             }

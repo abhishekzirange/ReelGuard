@@ -139,6 +139,7 @@ class LimitEngineTest {
         assertFalse(engine.decideBlock("com.android.dialer", false, evals, false).shouldBlock)
         assertFalse(engine.decideBlock("com.android.emergency", false, evals, false).shouldBlock)
         assertFalse(engine.decideBlock("com.android.systemui", false, evals, false).shouldBlock)
-        assertFalse(engine.decideBlock("com.reelguard.app", false, evals, false).shouldBlock)
+        assertFalse(engine.decideBlock("com.pacehold.app", false, evals, false).shouldBlock)
+        assertFalse(engine.decideBlock("com.pacehold.app.lite", false, evals, false).shouldBlock)
     }
 }

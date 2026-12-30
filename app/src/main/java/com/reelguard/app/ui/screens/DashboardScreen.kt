@@ -102,11 +102,12 @@ fun DashboardScreen(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text(if (permissions.isLiteEdition) "ReelGuard Lite" else "ReelGuard", style = MaterialTheme.typography.headlineMedium)
+                Text(if (permissions.isLiteEdition) "Pacehold Lite" else "Pacehold", style = MaterialTheme.typography.headlineMedium)
                 Text(
                     buildString {
-                        append(if (dayState?.isWeekend == true) "Weekend limits active" else "Weekday limits active")
-                        if (permissions.isLiteEdition) append(" · Play Protect-safe")
+                        append("Hold your pace · ")
+                        append(if (dayState?.isWeekend == true) "Weekend" else "Weekday")
+                        if (permissions.isLiteEdition) append(" · Lite")
                         append(" · Offline")
                     },
                     style = MaterialTheme.typography.bodySmall,

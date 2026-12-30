@@ -15,7 +15,7 @@ import javax.crypto.spec.GCMParameterSpec
  * Used to encrypt the PBKDF2 PIN hash payload before persisting it in DataStore.
  */
 class KeystoreCipher(
-    private val keyAlias: String = "reelguard_pin_master_key"
+    private val keyAlias: String = "pacehold_pin_master_key"
 ) {
     private val keyStoreType = "AndroidKeyStore"
     private val transformation = "AES/GCM/NoPadding"

@@ -2,7 +2,6 @@ package com.reelguard.app.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,13 +13,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.PhonelinkLock
-import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Speed
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -36,6 +33,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.reelguard.app.ui.components.PaceholdBrandMark
 import com.reelguard.app.ui.components.RgCard
 import com.reelguard.app.ui.theme.RgColors
 
@@ -53,65 +51,60 @@ fun OnboardingScreen(
                 )
             )
             .verticalScroll(rememberScrollState())
-            .padding(horizontal = 24.dp, vertical = 32.dp),
+            .padding(horizontal = 24.dp, vertical = 28.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(22.dp))
         Box(
             modifier = Modifier
                 .size(84.dp)
-                .clip(CircleShape)
-                .background(RgColors.AccentTealDim)
-                .border(2.dp, RgColors.AccentTeal.copy(alpha = 0.6f), CircleShape),
+                .clip(RoundedCornerShape(24.dp))
+                .background(RgColors.SurfaceElevated)
+                .border(1.dp, RgColors.AccentTeal.copy(alpha = 0.4f), RoundedCornerShape(24.dp)),
             contentAlignment = Alignment.Center
         ) {
-            Icon(
-                imageVector = Icons.Default.Shield,
-                contentDescription = "ReelGuard",
-                tint = RgColors.AccentTeal,
-                modifier = Modifier.size(44.dp)
-            )
+            PaceholdBrandMark(size = 56.dp)
         }
 
         Spacer(Modifier.height(20.dp))
         Text(
-            text = "ReelGuard",
+            text = "Pacehold",
             style = MaterialTheme.typography.displaySmall,
             color = RgColors.TextPrimary
         )
         Spacer(Modifier.height(6.dp))
         Text(
-            text = "Digital Discipline & Short-Video Control",
+            text = "Hold your pace. Keep your day.",
             style = MaterialTheme.typography.titleMedium,
             color = RgColors.AccentTeal
         )
         Spacer(Modifier.height(14.dp))
         Text(
-            text = "Reclaim your attention from YouTube Shorts, Instagram Reels, and compulsive scrolling. Track habits accurately, interrupt endless loops, and lock your limits locally.",
+            text = "Step out of endless YouTube Shorts, Instagram Reels, and reflexive app opens. Real usage tracking, calm cooldown friction, and Keystore-encrypted PIN control — strictly offline.",
             style = MaterialTheme.typography.bodyMedium,
             color = RgColors.TextSecondary
         )
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(26.dp))
         FeatureRow(
             icon = Icons.Default.Speed,
             title = "Real On-Device Tracking",
-            body = "Uses UsageStatsManager & Accessibility signals. Shorts/Reels video counts are clearly labeled as estimates."
+            body = "Uses UsageStatsManager & optional Accessibility signals. Short-video counts are honestly labeled as estimates."
         )
         Spacer(Modifier.height(12.dp))
         FeatureRow(
             icon = Icons.Default.PhonelinkLock,
-            title = "Smart Blocking Modes",
-            body = "Block whole apps (Mode A) or interrupt only Shorts/Reels feeds (Mode B) with safe fallback."
+            title = "Impulse Cooldown & Smart Blocking",
+            body = "Block whole apps (Mode A) or interrupt only Shorts & Reels (Mode B) while keeping normal videos and DMs usable."
         )
         Spacer(Modifier.height(12.dp))
         FeatureRow(
             icon = Icons.Default.Lock,
-            title = "100% Offline & PIN Protected",
-            body = "No account, no cloud, no internet permission. Your PIN is encrypted using Android Keystore."
+            title = "Zero Internet. Zero Ads. PIN Locked.",
+            body = "No account, no cloud sync, no internet permission. Optional Trusted Person's PIN adds real accountability."
         )
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(24.dp))
         RgCard(
             backgroundColor = RgColors.SurfaceElevated,
             borderColor = RgColors.SurfaceBorder
@@ -123,13 +116,13 @@ fun OnboardingScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Android does not expose exact Shorts/Reels play counts, and standard apps cannot be made impossible to uninstall or disable in system settings. ReelGuard creates real friction and honest awareness to help you stay disciplined.",
+                text = "Android provides no universal API for exact Shorts/Reels play counts, and standard apps cannot be made impossible to uninstall or disable in system settings. Pacehold gives you steady awareness and real self-chosen friction.",
                 style = MaterialTheme.typography.bodySmall,
                 color = RgColors.TextSecondary
             )
         }
 
-        Spacer(Modifier.height(28.dp))
+        Spacer(Modifier.height(26.dp))
         Button(
             onClick = onGetStarted,
             shape = RoundedCornerShape(14.dp),

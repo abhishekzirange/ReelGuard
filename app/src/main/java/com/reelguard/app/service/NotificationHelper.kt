@@ -12,10 +12,10 @@ import com.reelguard.app.R
 import com.reelguard.app.data.usage.PermissionHelper
 
 object NotificationHelper {
-    const val CHANNEL_ALERTS = "reelguard_alerts"
-    const val CHANNEL_REMINDERS = "reelguard_reminders"
-    const val CHANNEL_SUMMARY = "reelguard_summary"
-    const val CHANNEL_MONITOR = "reelguard_monitor"
+    const val CHANNEL_ALERTS = "pacehold_alerts"
+    const val CHANNEL_REMINDERS = "pacehold_reminders"
+    const val CHANNEL_SUMMARY = "pacehold_summary"
+    const val CHANNEL_MONITOR = "pacehold_monitor"
 
     const val MONITOR_NOTIFICATION_ID = 4100
     private const val SUMMARY_NOTIFICATION_ID = 4200
@@ -130,7 +130,7 @@ object NotificationHelper {
     fun buildMonitorNotification(context: Context, statusText: String) =
         NotificationCompat.Builder(context, CHANNEL_MONITOR)
             .setSmallIcon(R.drawable.ic_shield_stat)
-            .setContentTitle("ReelGuard Protection Active")
+            .setContentTitle("Pacehold Focus Monitor Active")
             .setContentText(statusText)
             .setOngoing(true)
             .setSilent(true)

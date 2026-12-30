@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ReelGuard</string>
-    <string name="accessibility_service_label">ReelGuard Discipline Monitor</string>
-    <string name="accessibility_service_description">Detects when monitored apps and short-video screens (such as YouTube Shorts and Instagram Reels) are open so ReelGuard can estimate viewing sessions and enforce your self-imposed daily limits. All data stays strictly offline on your device.</string>
+    <string name="app_name">Pacehold</string>
+    <string name="app_tagline">Hold your pace. Keep your day.</string>
+    <string name="accessibility_service_label">Pacehold Focus &amp; Limit Monitor</string>
+    <string name="accessibility_service_description">Used strictly on-device to detect foreground app switches and supported short-video screens (such as YouTube Shorts and Instagram Reels) so Pacehold can estimate viewing sessions and enforce your self-chosen daily limits. Pacehold is not an accessibility tool for disabilities, never records passwords, keystrokes, or personal messages, and has zero internet permission — no data ever leaves your device.</string>
 </resources>

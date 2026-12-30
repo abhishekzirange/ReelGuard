@@ -65,6 +65,8 @@ fun SettingsScreen(
     var showClearConfirm by remember { mutableStateOf(false) }
     var exportedJson by remember { mutableStateOf<String?>(null) }
     var showAppPicker by remember { mutableStateOf(false) }
+    var showOemGuide by remember { mutableStateOf(false) }
+    var showProPreview by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -73,9 +75,29 @@ fun SettingsScreen(
             .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
         Text("Settings & Permissions", style = MaterialTheme.typography.headlineMedium)
-        Text("Offline privacy, monitoring preferences, and protection status", style = MaterialTheme.typography.bodySmall)
+        Text("Pacehold · Hold your pace. Keep your day.", style = MaterialTheme.typography.bodySmall)
 
         Spacer(Modifier.height(14.dp))
+        // Honest One-Time Pro Preview Card (no Play Billing yet)
+        RgCard(
+            borderColor = RgColors.PurpleSoft.copy(alpha = 0.45f),
+            backgroundColor = RgColors.SurfaceElevated,
+            onClick = { showProPreview = true }
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Pacehold Pro (Coming Soon)", style = MaterialTheme.typography.titleMedium, color = RgColors.PurpleSoft)
+                    Text("Permanent one-time unlock · Zero ads · No subscription", style = MaterialTheme.typography.bodySmall)
+                }
+                Icon(Icons.Default.ChevronRight, contentDescription = null, tint = RgColors.TextMuted)
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
         // Permission Status Card
         RgCard(onClick = onOpenPermissions) {
             Row(
@@ -107,6 +129,17 @@ fun SettingsScreen(
                         if (prefs.hasUserPin) "Protected · Locked mode: ${if (prefs.lockedModeEnabled) "ON" else "OFF"}" else "No PIN configured yet",
                         style = MaterialTheme.typography.bodySmall
                     )
+                }
+                Icon(Icons.Default.ChevronRight, contentDescription = null, tint = RgColors.TextMuted)
+            }
+        }
+
+        Spacer(Modifier.height(10.dp))
+        RgCard(onClick = { showOemGuide = true }) {
+            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Column {
+                    Text("OEM Battery & Reliability Guide", style = MaterialTheme.typography.titleMedium)
+                    Text("Xiaomi, Samsung, OnePlus, Oppo, Realme, Vivo steps", style = MaterialTheme.typography.bodySmall)
                 }
                 Icon(Icons.Default.ChevronRight, contentDescription = null, tint = RgColors.TextMuted)
             }
@@ -244,13 +277,13 @@ fun SettingsScreen(
         AlertDialog(
             onDismissRequest = { showPrivacyDialog = false },
             containerColor = RgColors.Surface,
-            title = { Text("ReelGuard Privacy") },
+            title = { Text("Pacehold Privacy") },
             text = {
                 Text(
-                    "• ReelGuard does NOT request the INTERNET permission.\n" +
+                    "• Pacehold does NOT request the INTERNET permission.\n" +
                         "• All app usage, Shorts/Reels session estimates, limits, and events are stored exclusively inside a local Room database on your device.\n" +
                         "• Your PIN is salted with PBKDF2-HMAC-SHA256 and encrypted using the hardware-backed Android Keystore.\n" +
-                        "• Automatic Android cloud backups are disabled for ReelGuard data.\n" +
+                        "• Automatic Android cloud backups are disabled for Pacehold data.\n" +
                         "• Emergency calling and core system apps are permanently exempted from blocking.",
                     style = MaterialTheme.typography.bodySmall,
                     color = RgColors.TextSecondary
@@ -259,6 +292,67 @@ fun SettingsScreen(
             confirmButton = {
                 TextButton(onClick = { showPrivacyDialog = false }) {
                     Text("Got it", color = RgColors.AccentTeal)
+                }
+            }
+        )
+    }
+
+    if (showOemGuide) {
+        OemBatteryGuideDialog(onDismiss = { showOemGuide = false })
+    }
+
+    if (showProPreview) {
+        AlertDialog(
+            onDismissRequest = { showProPreview = false },
+            containerColor = RgColors.Surface,
+            title = { Text("Pacehold Pro · One-Time Unlock") },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        "Free Forever",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = RgColors.AccentTeal
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "• Full offline UsageStats tracking & app opens\n" +
+                            "• Up to 3 active limit rules\n" +
+                            "• Standard Primary PIN & cooldown interruption\n" +
+                            "• Today's dashboard, 7-day history & streak\n" +
+                            "• Zero ads & zero internet permission",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = RgColors.TextSecondary
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "Pacehold Pro (Planned — Permanent One-Time Purchase)",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = RgColors.PurpleSoft
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "• Unlimited rules & custom monitored apps\n" +
+                            "• Weekday vs. weekend schedules\n" +
+                            "• Trusted Person's PIN & Locked Mode\n" +
+                            "• 30-day analytics & JSON backup/restore\n" +
+                            "• Future focus schedules, widgets & Light theme",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = RgColors.TextSecondary
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "Planned Pricing (no subscription, no ads):\n" +
+                            "India: ₹199 launch · ₹299 standard\n" +
+                            "Global: $4.99 launch · $7.99 standard\n\n" +
+                            "Preview only — Google Play Billing is not enabled in this build while we gather beta feedback.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = RgColors.TextMuted
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showProPreview = false }) {
+                    Text("Close Preview", color = RgColors.AccentTeal, fontWeight = FontWeight.SemiBold)
                 }
             }
         )

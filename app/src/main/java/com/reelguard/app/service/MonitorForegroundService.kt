@@ -79,7 +79,7 @@ class MonitorForegroundService : Service() {
     }
 
     companion object {
-        private const val ACTION_STOP = "com.reelguard.app.STOP_MONITOR"
+        private const val ACTION_STOP = "com.pacehold.app.STOP_MONITOR"
 
         fun start(context: Context) {
             if (!PermissionHelper.hasUsageStatsPermission(context)) return

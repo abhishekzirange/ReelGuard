@@ -43,7 +43,7 @@ class DailyReportWorker(
     }
 
     companion object {
-        private const val WORK_NAME = "reelguard_daily_report"
+        private const val WORK_NAME = "pacehold_daily_report"
 
         fun schedule(context: Context, targetHour: Int, targetMinute: Int) {
             val now = LocalDateTime.now()

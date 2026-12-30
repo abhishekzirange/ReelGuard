@@ -101,9 +101,9 @@ fun ShortsTrackingScreen(
                 Spacer(Modifier.width(10.dp))
                 Text(
                     if (com.reelguard.app.BuildConfig.IS_LITE) {
-                        "ReelGuard Lite omits Accessibility Service for Google Play Protect compatibility, so automatic Shorts/Reels sub-screen detection is unavailable. Use the Log button above to record short-video sessions manually while app-level tracking and daily alerts run automatically."
+                        "Pacehold Lite omits Accessibility Service for Google Play Protect compatibility, so automatic Shorts/Reels sub-screen detection is unavailable. Use the Log button above to record short-video sessions manually while app-level tracking and daily alerts run automatically."
                     } else {
-                        "Android provides no universal API for exact Shorts/Reels video counts. ReelGuard estimates sessions and scroll transitions using Accessibility UI signals (view IDs, screen classes, and labels). App updates can change these signals — use the Log button anytime to adjust or record manually."
+                        "Android provides no universal API for exact Shorts/Reels video counts. Pacehold estimates sessions and scroll transitions using Accessibility UI signals (view IDs, screen classes, and labels). App updates can change these signals — use the Log button anytime to adjust or record manually."
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = RgColors.TextSecondary

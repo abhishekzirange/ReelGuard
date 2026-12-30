@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.ReelGuard" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#0A0D12</item>
-        <item name="android:statusBarColor">#0A0D12</item>
-        <item name="android:navigationBarColor">#0A0D12</item>
+    <style name="Theme.Pacehold" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 
-    <style name="Theme.ReelGuard.Blocker" parent="android:Theme.Material.NoActionBar">
-        <item name="android:windowBackground">#080A0F</item>
-        <item name="android:statusBarColor">#080A0F</item>
-        <item name="android:navigationBarColor">#080A0F</item>
+    <style name="Theme.Pacehold.Blocker" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0A0D10</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
     </style>
 </resources>

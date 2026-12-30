@@ -13,10 +13,11 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
-private val Context.reelGuardDataStore: DataStore<Preferences> by preferencesDataStore(name = "reelguard_prefs")
+private val Context.reelGuardDataStore: DataStore<Preferences> by preferencesDataStore(name = "pacehold_prefs")
 
 data class AppPreferences(
     val onboardingCompleted: Boolean = false,
+    val accessibilityDisclosureAccepted: Boolean = false,
     val resetHour: Int = 0,
     val resetMinute: Int = 0,
     val baselineDailyMinutes: Int = 270, // 4h 30m default baseline for time-saved comparison
@@ -48,6 +49,7 @@ class PreferencesRepository(private val context: Context) {
 
     private object Keys {
         val ONBOARDING_DONE = booleanPreferencesKey("onboarding_done")
+        val ACCESSIBILITY_DISCLOSURE_ACCEPTED = booleanPreferencesKey("accessibility_disclosure_accepted")
         val RESET_HOUR = intPreferencesKey("reset_hour")
         val RESET_MINUTE = intPreferencesKey("reset_minute")
         val BASELINE_MIN = intPreferencesKey("baseline_min")
@@ -75,6 +77,7 @@ class PreferencesRepository(private val context: Context) {
     val preferencesFlow: Flow<AppPreferences> = context.reelGuardDataStore.data.map { p ->
         AppPreferences(
             onboardingCompleted = p[Keys.ONBOARDING_DONE] ?: false,
+            accessibilityDisclosureAccepted = p[Keys.ACCESSIBILITY_DISCLOSURE_ACCEPTED] ?: false,
             resetHour = p[Keys.RESET_HOUR] ?: 0,
             resetMinute = p[Keys.RESET_MINUTE] ?: 0,
             baselineDailyMinutes = p[Keys.BASELINE_MIN] ?: 270,
@@ -104,6 +107,10 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setOnboardingCompleted(done: Boolean) {
         context.reelGuardDataStore.edit { it[Keys.ONBOARDING_DONE] = done }
+    }
+
+    suspend fun setAccessibilityDisclosureAccepted(accepted: Boolean) {
+        context.reelGuardDataStore.edit { it[Keys.ACCESSIBILITY_DISCLOSURE_ACCEPTED] = accepted }
     }
 
     suspend fun setResetTime(hour: Int, minute: Int) {

@@ -9,28 +9,38 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
+/**
+ * Calm Obsidian Design System for Pacehold.
+ * Communicates trust, self-control, and quiet focus without neon glare.
+ */
 object RgColors {
-    val Background = Color(0xFF0A0D12)
-    val Surface = Color(0xFF121720)
-    val SurfaceElevated = Color(0xFF18202D)
-    val SurfaceBorder = Color(0xFF232E40)
+    val Background = Color(0xFF0D1115)
+    val Surface = Color(0xFF141A21)
+    val SurfaceElevated = Color(0xFF1C242D)
+    val SurfaceBorder = Color(0xFF26303B)
 
-    val TextPrimary = Color(0xFFF1F5F9)
-    val TextSecondary = Color(0xFF94A3B8)
-    val TextMuted = Color(0xFF64748B)
+    val TextPrimary = Color(0xFFEBF0F2)
+    val TextSecondary = Color(0xFF9AA7B2)
+    val TextMuted = Color(0xFF687785)
 
-    val AccentTeal = Color(0xFF2DD4BF)
-    val AccentTealDim = Color(0xFF134E4A)
-    val AccentBlue = Color(0xFF38BDF8)
-    val WarningAmber = Color(0xFFF59E0B)
-    val WarningAmberDim = Color(0xFF451A03)
-    val DangerRose = Color(0xFFF43F5E)
-    val DangerRoseDim = Color(0xFF4C0519)
-    val SuccessEmerald = Color(0xFF34D399)
-    val PurpleSoft = Color(0xFFA78BFA)
+    // Primary Sage-Teal (#6CC4AE)
+    val AccentTeal = Color(0xFF6CC4AE)
+    val AccentTealDim = Color(0xFF162C27)
+
+    // Secondary Slate-Blue & Soft Sand
+    val AccentBlue = Color(0xFF6FA3C7)
+    val WarningAmber = Color(0xFFD99B43)
+    val WarningAmberDim = Color(0xFF2C2214)
+
+    // Warning / Limit Accent: Soft Terracotta-Rose (#D16B73)
+    val DangerRose = Color(0xFFD16B73)
+    val DangerRoseDim = Color(0xFF2F191C)
+
+    val SuccessEmerald = Color(0xFF5DBB94)
+    val PurpleSoft = Color(0xFFD9B47A) // Warm sand for trusted PIN & milestones
 }
 
-private val ReelGuardDarkColorScheme = darkColorScheme(
+private val PaceholdDarkColorScheme = darkColorScheme(
     primary = RgColors.AccentTeal,
     onPrimary = RgColors.Background,
     primaryContainer = RgColors.AccentTealDim,
@@ -50,31 +60,35 @@ private val ReelGuardDarkColorScheme = darkColorScheme(
     onErrorContainer = RgColors.DangerRose
 )
 
-private val ReelGuardTypography = Typography(
+private val PaceholdTypography = Typography(
     displaySmall = TextStyle(
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.SemiBold,
         fontSize = 30.sp,
         lineHeight = 36.sp,
-        letterSpacing = (-0.5).sp,
+        letterSpacing = (-0.4).sp,
+        fontFeatureSettings = "tnum",
         color = RgColors.TextPrimary
     ),
     headlineMedium = TextStyle(
-        fontWeight = FontWeight.Bold,
-        fontSize = 24.sp,
-        lineHeight = 30.sp,
-        letterSpacing = (-0.3).sp,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 23.sp,
+        lineHeight = 29.sp,
+        letterSpacing = (-0.25).sp,
+        fontFeatureSettings = "tnum",
         color = RgColors.TextPrimary
     ),
     titleLarge = TextStyle(
         fontWeight = FontWeight.SemiBold,
-        fontSize = 19.sp,
-        lineHeight = 25.sp,
+        fontSize = 18.sp,
+        lineHeight = 24.sp,
+        fontFeatureSettings = "tnum",
         color = RgColors.TextPrimary
     ),
     titleMedium = TextStyle(
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 16.sp,
-        lineHeight = 22.sp,
+        fontWeight = FontWeight.Medium,
+        fontSize = 15.sp,
+        lineHeight = 21.sp,
+        fontFeatureSettings = "tnum",
         color = RgColors.TextPrimary
     ),
     bodyMedium = TextStyle(
@@ -86,21 +100,21 @@ private val ReelGuardTypography = Typography(
     bodySmall = TextStyle(
         fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
-        lineHeight = 16.sp,
+        lineHeight = 17.sp,
         color = RgColors.TextMuted
     ),
     labelLarge = TextStyle(
         fontWeight = FontWeight.SemiBold,
         fontSize = 13.sp,
         lineHeight = 18.sp,
-        letterSpacing = 0.2.sp,
+        letterSpacing = 0.15.sp,
         color = RgColors.TextPrimary
     ),
     labelSmall = TextStyle(
         fontWeight = FontWeight.SemiBold,
         fontSize = 10.sp,
         lineHeight = 14.sp,
-        letterSpacing = 1.0.sp,
+        letterSpacing = 0.9.sp,
         color = RgColors.TextMuted
     )
 )
@@ -108,8 +122,8 @@ private val ReelGuardTypography = Typography(
 @Composable
 fun ReelGuardTheme(content: @Composable () -> Unit) {
     MaterialTheme(
-        colorScheme = ReelGuardDarkColorScheme,
-        typography = ReelGuardTypography,
+        colorScheme = PaceholdDarkColorScheme,
+        typography = PaceholdTypography,
         content = content
     )
 }

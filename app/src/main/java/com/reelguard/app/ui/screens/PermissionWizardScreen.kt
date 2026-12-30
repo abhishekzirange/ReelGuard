@@ -4,7 +4,6 @@ import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -20,26 +19,33 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccessibilityNew
 import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.BatteryAlert
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.NotificationsActive
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.reelguard.app.core.model.PermissionSnapshot
 import com.reelguard.app.data.usage.PermissionHelper
 import com.reelguard.app.ui.components.RgCard
@@ -50,11 +56,16 @@ import com.reelguard.app.ui.theme.RgColors
 @Composable
 fun PermissionWizardScreen(
     permissions: PermissionSnapshot,
+    accessibilityDisclosureAccepted: Boolean,
+    onAcceptAccessibilityDisclosure: () -> Unit,
     onRefresh: () -> Unit,
     onContinueToDashboard: () -> Unit
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+
+    var showAccessibilityDisclosure by remember { mutableStateOf(false) }
+    var showOemBatteryGuide by remember { mutableStateOf(false) }
 
     val notifLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -77,7 +88,7 @@ fun PermissionWizardScreen(
         Text("Permission Setup", style = MaterialTheme.typography.headlineMedium)
         Spacer(Modifier.height(6.dp))
         Text(
-            "ReelGuard explains every sensitive permission before you grant it. All data stays strictly offline on your device.",
+            "Pacehold explains every sensitive permission clearly before requesting it. All tracking stays strictly offline on your device.",
             style = MaterialTheme.typography.bodyMedium
         )
         Spacer(Modifier.height(14.dp))
@@ -99,7 +110,7 @@ fun PermissionWizardScreen(
         PermissionItemCard(
             icon = Icons.Default.BarChart,
             title = "Usage Access (Required)",
-            why = "Reads real foreground app time and app opening counts via UsageStatsManager. Without it, ReelGuard cannot compute screen time totals.",
+            why = "Reads real foreground app durations and app opening counts via UsageStatsManager. Without it, Pacehold cannot calculate screen time totals.",
             granted = permissions.hasUsageStats,
             actionLabel = "Grant Usage Access",
             onAction = { context.startActivity(PermissionHelper.usageAccessIntent()) }
@@ -109,11 +120,11 @@ fun PermissionWizardScreen(
             Spacer(Modifier.height(12.dp))
             PermissionItemCard(
                 icon = Icons.Default.AccessibilityNew,
-                title = "Accessibility Service (Required for Blocking & Reels)",
-                why = "Detects foreground app switches and best-effort UI signals for YouTube Shorts / Instagram Reels so ReelGuard can estimate sessions and enforce limits.",
+                title = "AccessibilityService API (Blocking & Reels)",
+                why = "Detects foreground app transitions and supported short-video screen signals strictly on-device to estimate sessions and enforce your limits. Requires explicit disclosure consent first.",
                 granted = permissions.hasAccessibility,
-                actionLabel = "Enable Accessibility",
-                onAction = { context.startActivity(PermissionHelper.accessibilityIntent()) }
+                actionLabel = if (accessibilityDisclosureAccepted) "Open Accessibility Settings" else "Review Disclosure & Enable",
+                onAction = { showAccessibilityDisclosure = true }
             )
         }
 
@@ -121,7 +132,7 @@ fun PermissionWizardScreen(
         PermissionItemCard(
             icon = Icons.Default.NotificationsActive,
             title = "Notifications (Recommended)",
-            why = "Sends 75%/90% threshold warnings, continuous scrolling nudges, and your evening discipline summary.",
+            why = "Sends 75%/90% threshold warnings, gentle scrolling break reminders, and your daily discipline summary.",
             granted = permissions.hasNotifications,
             actionLabel = "Allow Notifications",
             onAction = {
@@ -145,6 +156,21 @@ fun PermissionWizardScreen(
             )
         }
 
+        Spacer(Modifier.height(12.dp))
+        RgCard(
+            backgroundColor = RgColors.SurfaceElevated,
+            onClick = { showOemBatteryGuide = true }
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.BatteryAlert, contentDescription = null, tint = RgColors.WarningAmber)
+                Spacer(Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text("Battery & Reliability Guide (Xiaomi, Samsung, OnePlus)", style = MaterialTheme.typography.titleMedium)
+                    Text("Tap for steps so Android does not silently stop Pacehold in the background.", style = MaterialTheme.typography.bodySmall)
+                }
+            }
+        }
+
         Spacer(Modifier.height(22.dp))
         Button(
             onClick = onContinueToDashboard,
@@ -155,7 +181,7 @@ fun PermissionWizardScreen(
             ),
             modifier = Modifier
                 .fillMaxWidth()
-                .height(50.dp)
+                .height(52.dp)
         ) {
             Text(
                 if (permissions.coreTrackingReady) "Open Dashboard" else "Continue (Configure Later)",
@@ -165,14 +191,102 @@ fun PermissionWizardScreen(
         Spacer(Modifier.height(12.dp))
         Text(
             if (permissions.isLiteEdition) {
-                "ReelGuard Lite excludes Accessibility Service and Overlay permissions for Google Play Protect compatibility. App-level tracking, limits, alerts, PIN security, history, stats, and streaks work normally; log Shorts/Reels manually."
+                "Pacehold Lite excludes AccessibilityService and Overlay permissions for Google Play Protect compatibility. App-level tracking, limits, alerts, PIN security, history, stats, and streaks work normally; log Shorts/Reels manually."
             } else {
-                "Tip: On Android 13+, sideloaded APKs may show \"Restricted setting\" for Accessibility. Open App Info → ⋮ menu → Allow restricted settings to enable it."
+                "Android 13+ note: If sideloaded, Android may show \"Restricted setting\" for Accessibility. Open App Info → ⋮ menu → Allow restricted settings before enabling. Apps installed from Google Play do not require this extra step."
             },
             style = MaterialTheme.typography.bodySmall,
             color = RgColors.TextMuted
         )
+        Spacer(Modifier.height(16.dp))
     }
+
+    // Google Play-compliant Prominent In-App Disclosure for AccessibilityService API
+    if (showAccessibilityDisclosure) {
+        AlertDialog(
+            onDismissRequest = { showAccessibilityDisclosure = false },
+            containerColor = RgColors.Surface,
+            title = {
+                Text("AccessibilityService API Disclosure", style = MaterialTheme.typography.titleLarge)
+            },
+            text = {
+                Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        "Pacehold uses Android's AccessibilityService API solely to support its core digital discipline and self-blocking features:",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = RgColors.TextPrimary
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        "• What it accesses: Foreground app window changes, UI element resource IDs/labels on supported short-video apps (YouTube, Instagram, Facebook, TikTok), and vertical scroll events.\n" +
+                            "• Why it is used: To detect when a restricted app or Shorts/Reels player opens, estimate short-video session duration, and present your cooldown/PIN restriction screen when your chosen limit is reached.\n" +
+                            "• Privacy & security: Pacehold is NOT an accessibility tool for disabilities. It NEVER reads passwords, keystrokes, private messages, banking apps, or audio. It has ZERO INTERNET permission — no data is ever collected, stored off-device, or shared.\n" +
+                            "• User control: You can revoke this permission anytime in Android Settings.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = RgColors.TextSecondary
+                    )
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        onAcceptAccessibilityDisclosure()
+                        showAccessibilityDisclosure = false
+                        context.startActivity(PermissionHelper.accessibilityIntent())
+                    },
+                    shape = RoundedCornerShape(10.dp),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = RgColors.AccentTeal,
+                        contentColor = RgColors.Background
+                    )
+                ) {
+                    Text("Accept & Open Settings", fontWeight = FontWeight.Bold)
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAccessibilityDisclosure = false }) {
+                    Text("Not Now", color = RgColors.TextSecondary)
+                }
+            }
+        )
+    }
+
+    if (showOemBatteryGuide) {
+        OemBatteryGuideDialog(onDismiss = { showOemBatteryGuide = false })
+    }
+}
+
+@Composable
+fun OemBatteryGuideDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = RgColors.Surface,
+        title = { Text("Keep Pacehold Reliable in Background") },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                Text(
+                    "Some Android manufacturers aggressively close background services. Follow the step for your phone:\n\n" +
+                        "• Xiaomi / Redmi / POCO (MIUI & HyperOS):\n" +
+                        "  Settings → Apps → Manage Apps → Pacehold → Battery Saver → No restrictions. Enable Autostart if shown.\n\n" +
+                        "• Samsung (One UI):\n" +
+                        "  Settings → Apps → Pacehold → Battery → Unrestricted. Remove from Sleeping apps.\n\n" +
+                        "• OnePlus / Oppo / Realme (OxygenOS / ColorOS):\n" +
+                        "  Settings → Apps → Pacehold → Battery usage → Allow background activity & disable Optimize.\n\n" +
+                        "• Vivo / iQOO (Funtouch OS):\n" +
+                        "  Settings → Battery → Background power consumption → Pacehold → High background power usage.\n\n" +
+                        "• Android 13+ Sideloaded Builds:\n" +
+                        "  If Accessibility is grayed out, open App Info → ⋮ menu → Allow restricted settings.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = RgColors.TextSecondary
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Got It", color = RgColors.AccentTeal, fontWeight = FontWeight.SemiBold)
+            }
+        }
+    )
 }
 
 @Composable
@@ -209,7 +323,7 @@ private fun PermissionItemCard(
             OutlinedButton(
                 onClick = onAction,
                 shape = RoundedCornerShape(12.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth().height(48.dp)
             ) {
                 Text(actionLabel, color = RgColors.AccentTeal)
             }

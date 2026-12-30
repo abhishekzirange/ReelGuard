@@ -20,5 +20,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ReelGuard"
+rootProject.name = "Pacehold"
 include(":app")

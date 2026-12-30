@@ -61,7 +61,7 @@ fun RgCard(
         modifier = modifier
             .fillMaxWidth()
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(18.dp),
         color = backgroundColor,
         border = BorderStroke(1.dp, borderColor)
     ) {
@@ -418,3 +418,41 @@ fun SimpleBarChart(
         }
     }
 }
+
+@Composable
+fun PaceholdBrandMark(
+    modifier: Modifier = Modifier,
+    size: Dp = 44.dp
+) {
+    Canvas(modifier = modifier.size(size)) {
+        val w = this.size.width
+        val h = this.size.height
+        val barW = w * 0.17f
+        val barH = h * 0.44f
+        val barY = h * 0.22f
+        val radius = CornerRadius(barW / 2f, barW / 2f)
+
+        drawRoundRect(
+            color = RgColors.AccentTeal,
+            topLeft = Offset(w * 0.26f, barY),
+            size = Size(barW, barH),
+            cornerRadius = radius
+        )
+        drawRoundRect(
+            color = RgColors.AccentTeal,
+            topLeft = Offset(w * 0.57f, barY),
+            size = Size(barW, barH),
+            cornerRadius = radius
+        )
+        drawArc(
+            color = RgColors.TextPrimary,
+            startAngle = 22f,
+            sweepAngle = 136f,
+            useCenter = false,
+            topLeft = Offset(w * 0.16f, h * 0.42f),
+            size = Size(w * 0.68f, h * 0.36f),
+            style = Stroke(width = w * 0.065f, cap = StrokeCap.Round)
+        )
+    }
+}
+

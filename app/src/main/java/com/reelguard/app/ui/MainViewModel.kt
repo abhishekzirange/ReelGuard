@@ -102,6 +102,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    fun setAccessibilityDisclosureAccepted(accepted: Boolean) {
+        viewModelScope.launch {
+            repo.prefs.setAccessibilityDisclosureAccepted(accepted)
+        }
+    }
+
     fun updateRule(rule: LimitRuleEntity) {
         viewModelScope.launch {
             repo.updateRule(rule)

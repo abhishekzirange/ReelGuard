@@ -35,15 +35,15 @@ class OverlayBlocker(private val context: Context) {
                 gravity = Gravity.CENTER
                 setPadding(64, 72, 64, 72)
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#F50A0D12"))
+                    setColor(Color.parseColor("#F50D1115"))
                     cornerRadius = 48f
-                    setStroke(3, Color.parseColor("#F43F5E"))
+                    setStroke(3, Color.parseColor("#D16B73"))
                 }
             }
 
             val badge = TextView(context).apply {
-                text = "REELGUARD LIMIT"
-                setTextColor(Color.parseColor("#F43F5E"))
+                text = "PACEHOLD LIMIT"
+                setTextColor(Color.parseColor("#D16B73"))
                 textSize = 12f
                 typeface = Typeface.DEFAULT_BOLD
                 letterSpacing = 0.14f
@@ -52,7 +52,7 @@ class OverlayBlocker(private val context: Context) {
 
             val titleView = TextView(context).apply {
                 text = title
-                setTextColor(Color.WHITE)
+                setTextColor(Color.parseColor("#EBF0F2"))
                 textSize = 22f
                 typeface = Typeface.DEFAULT_BOLD
                 gravity = Gravity.CENTER
@@ -61,7 +61,7 @@ class OverlayBlocker(private val context: Context) {
 
             val bodyView = TextView(context).apply {
                 text = message
-                setTextColor(Color.parseColor("#CBD5E1"))
+                setTextColor(Color.parseColor("#9AA7B2"))
                 textSize = 15f
                 gravity = Gravity.CENTER
                 setPadding(0, 0, 0, 40)
@@ -69,11 +69,11 @@ class OverlayBlocker(private val context: Context) {
 
             val homeBtn = Button(context).apply {
                 text = "Return to Home Screen"
-                setTextColor(Color.parseColor("#0A0D12"))
+                setTextColor(Color.parseColor("#0D1115"))
                 isAllCaps = false
                 typeface = Typeface.DEFAULT_BOLD
                 background = GradientDrawable().apply {
-                    setColor(Color.parseColor("#2DD4BF"))
+                    setColor(Color.parseColor("#6CC4AE"))
                     cornerRadius = 28f
                 }
                 setPadding(48, 24, 48, 24)

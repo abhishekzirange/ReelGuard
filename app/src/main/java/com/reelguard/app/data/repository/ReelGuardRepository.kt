@@ -482,7 +482,7 @@ class ReelGuardRepository(
         val sessions = dao.getShortVideoSessions(today)
 
         val root = JSONObject().apply {
-            put("app", "ReelGuard")
+            put("app", "Pacehold")
             put("exportedAt", System.currentTimeMillis())
             put("privacyNote", "Exported locally on device. Contains zero cloud or account identifiers.")
             put("dailySnapshots", JSONArray().apply {

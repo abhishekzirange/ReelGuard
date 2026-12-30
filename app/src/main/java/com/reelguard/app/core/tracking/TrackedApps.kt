@@ -59,6 +59,8 @@ object TrackedApps {
         "com.android.inputmethod",
         "com.google.android.inputmethod",
         "com.samsung.android.honeyboard",
+        "com.pacehold.app",
+        "com.pacehold.app.lite",
         "com.reelguard.app"
     )
 

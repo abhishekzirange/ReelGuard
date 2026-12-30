@@ -29,7 +29,7 @@ abstract class ReelGuardDatabase : RoomDatabase() {
                 instance ?: Room.databaseBuilder(
                     context.applicationContext,
                     ReelGuardDatabase::class.java,
-                    "reelguard_local.db"
+                    "pacehold_local.db"
                 ).fallbackToDestructiveMigration().build().also { instance = it }
             }
         }
