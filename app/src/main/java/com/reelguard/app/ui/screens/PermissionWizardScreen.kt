@@ -83,13 +83,13 @@ fun PermissionWizardScreen(
         Spacer(Modifier.height(14.dp))
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.fillMaxWidth()) {
             Text(
-                "${permissions.grantedCount} of 4 granted",
+                "${permissions.grantedCount} of ${permissions.totalCount} granted",
                 style = MaterialTheme.typography.labelLarge,
                 color = RgColors.AccentTeal
             )
             Spacer(Modifier.width(12.dp))
             RgLinearProgress(
-                progress = permissions.grantedCount / 4f,
+                progress = permissions.grantedCount.toFloat() / permissions.totalCount.toFloat(),
                 color = RgColors.AccentTeal,
                 modifier = Modifier.weight(1f)
             )
@@ -105,15 +105,17 @@ fun PermissionWizardScreen(
             onAction = { context.startActivity(PermissionHelper.usageAccessIntent()) }
         )
 
-        Spacer(Modifier.height(12.dp))
-        PermissionItemCard(
-            icon = Icons.Default.AccessibilityNew,
-            title = "Accessibility Service (Required for Blocking & Reels)",
-            why = "Detects foreground app switches and best-effort UI signals for YouTube Shorts / Instagram Reels so ReelGuard can estimate sessions and enforce limits.",
-            granted = permissions.hasAccessibility,
-            actionLabel = "Enable Accessibility",
-            onAction = { context.startActivity(PermissionHelper.accessibilityIntent()) }
-        )
+        if (!permissions.isLiteEdition) {
+            Spacer(Modifier.height(12.dp))
+            PermissionItemCard(
+                icon = Icons.Default.AccessibilityNew,
+                title = "Accessibility Service (Required for Blocking & Reels)",
+                why = "Detects foreground app switches and best-effort UI signals for YouTube Shorts / Instagram Reels so ReelGuard can estimate sessions and enforce limits.",
+                granted = permissions.hasAccessibility,
+                actionLabel = "Enable Accessibility",
+                onAction = { context.startActivity(PermissionHelper.accessibilityIntent()) }
+            )
+        }
 
         Spacer(Modifier.height(12.dp))
         PermissionItemCard(
@@ -131,15 +133,17 @@ fun PermissionWizardScreen(
             }
         )
 
-        Spacer(Modifier.height(12.dp))
-        PermissionItemCard(
-            icon = Icons.Default.Layers,
-            title = "Display Over Other Apps (Optional Fallback)",
-            why = "Provides a lightweight overlay banner backup on devices that delay full-screen restriction launches.",
-            granted = permissions.hasOverlay,
-            actionLabel = "Allow Overlay",
-            onAction = { context.startActivity(PermissionHelper.overlayIntent(context)) }
-        )
+        if (!permissions.isLiteEdition) {
+            Spacer(Modifier.height(12.dp))
+            PermissionItemCard(
+                icon = Icons.Default.Layers,
+                title = "Display Over Other Apps (Optional Fallback)",
+                why = "Provides a lightweight overlay banner backup on devices that delay full-screen restriction launches.",
+                granted = permissions.hasOverlay,
+                actionLabel = "Allow Overlay",
+                onAction = { context.startActivity(PermissionHelper.overlayIntent(context)) }
+            )
+        }
 
         Spacer(Modifier.height(22.dp))
         Button(
@@ -160,7 +164,11 @@ fun PermissionWizardScreen(
         }
         Spacer(Modifier.height(12.dp))
         Text(
-            "Tip: On Android 13+, sideloaded APKs may show \"Restricted setting\" for Accessibility. Open App Info → ⋮ menu → Allow restricted settings to enable it.",
+            if (permissions.isLiteEdition) {
+                "ReelGuard Lite excludes Accessibility Service and Overlay permissions for Google Play Protect compatibility. App-level tracking, limits, alerts, PIN security, history, stats, and streaks work normally; log Shorts/Reels manually."
+            } else {
+                "Tip: On Android 13+, sideloaded APKs may show \"Restricted setting\" for Accessibility. Open App Info → ⋮ menu → Allow restricted settings to enable it."
+            },
             style = MaterialTheme.typography.bodySmall,
             color = RgColors.TextMuted
         )

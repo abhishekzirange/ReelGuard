@@ -112,22 +112,32 @@ com.reelguard.app
 - Gradle 8.8+ (configured via `local.properties` pointing to your SDK directory)
 
 ### Build & Test Commands
+ReelGuard provides two Gradle product flavors:
+- **`full`** (`com.reelguard.app`) — Includes `AccessibilityService` + optional overlay for automatic Shorts/Reels detection and blocking.
+- **`lite`** (`com.reelguard.app.lite`) — Excludes `AccessibilityService` and `SYSTEM_ALERT_WINDOW` so sideloading works cleanly with **Google Play Protect** Enhanced Fraud Protection ON (tracks app-level usage, limits, alerts, PIN security, streaks, stats, and manual Shorts/Reels logs).
+
 ```bash
-# Run JVM unit tests (resets, limit engine, PIN security, detector, streaks)
-gradle --no-daemon testDebugUnitTest
+# Run JVM unit tests for both flavors
+gradle --no-daemon testFullDebugUnitTest testLiteDebugUnitTest
 
-# Build debug APK
-gradle --no-daemon assembleDebug
+# Build Full debug APK
+gradle --no-daemon assembleFullDebug
+
+# Build Lite (Play Protect-friendly) debug APK
+gradle --no-daemon assembleLiteDebug
 ```
 
-The built debug APK is located at:
+The built debug APKs are located at:
 ```
-app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/full/debug/app-full-debug.apk
+app/build/outputs/apk/lite/debug/app-lite-debug.apk
 ```
 
 ### Installing via ADB
 ```bash
-adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb install -r app/build/outputs/apk/full/debug/app-full-debug.apk
+# Or install the Play Protect-friendly Lite edition:
+adb install -r app/build/outputs/apk/lite/debug/app-lite-debug.apk
 ```
 
 On **Android 13+**, sideloaded APKs show a **"Restricted setting"** prompt when enabling Accessibility. To grant it:

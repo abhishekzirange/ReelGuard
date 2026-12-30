@@ -72,10 +72,16 @@ data class PermissionSnapshot(
     val hasUsageStats: Boolean,
     val hasAccessibility: Boolean,
     val hasOverlay: Boolean,
-    val hasNotifications: Boolean
+    val hasNotifications: Boolean,
+    val isLiteEdition: Boolean = false
 ) {
-    val coreTrackingReady: Boolean get() = hasUsageStats && hasAccessibility
-    val grantedCount: Int get() = listOf(hasUsageStats, hasAccessibility, hasOverlay, hasNotifications).count { it }
+    val coreTrackingReady: Boolean get() = if (isLiteEdition) hasUsageStats else hasUsageStats && hasAccessibility
+    val totalCount: Int get() = if (isLiteEdition) 2 else 4
+    val grantedCount: Int get() = if (isLiteEdition) {
+        listOf(hasUsageStats, hasNotifications).count { it }
+    } else {
+        listOf(hasUsageStats, hasAccessibility, hasOverlay, hasNotifications).count { it }
+    }
 }
 
 data class ShortVideoSignalInput(

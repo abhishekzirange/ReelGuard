@@ -85,7 +85,7 @@ fun SettingsScreen(
             ) {
                 Column {
                     Text("System Permissions", style = MaterialTheme.typography.titleMedium)
-                    Text("${permissions.grantedCount}/4 permissions granted", style = MaterialTheme.typography.bodySmall)
+                    Text("${permissions.grantedCount}/${permissions.totalCount} permissions granted", style = MaterialTheme.typography.bodySmall)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     StatusPill(

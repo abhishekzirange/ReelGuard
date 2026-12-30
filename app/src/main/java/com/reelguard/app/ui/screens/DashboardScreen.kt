@@ -102,9 +102,13 @@ fun DashboardScreen(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Column {
-                Text("ReelGuard", style = MaterialTheme.typography.headlineMedium)
+                Text(if (permissions.isLiteEdition) "ReelGuard Lite" else "ReelGuard", style = MaterialTheme.typography.headlineMedium)
                 Text(
-                    if (dayState?.isWeekend == true) "Weekend limits active · Offline" else "Weekday limits active · Offline",
+                    buildString {
+                        append(if (dayState?.isWeekend == true) "Weekend limits active" else "Weekday limits active")
+                        if (permissions.isLiteEdition) append(" · Play Protect-safe")
+                        append(" · Offline")
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = RgColors.TextSecondary
                 )
@@ -119,10 +123,10 @@ fun DashboardScreen(
         if (!permissions.coreTrackingReady) {
             val missing = buildList {
                 if (!permissions.hasUsageStats) add("Usage Access")
-                if (!permissions.hasAccessibility) add("Accessibility Service")
+                if (!permissions.isLiteEdition && !permissions.hasAccessibility) add("Accessibility Service")
             }.joinToString(" & ")
             PermissionBanner(
-                missingText = "$missing required for live tracking & blocking.",
+                missingText = "$missing required for live tracking & alerts.",
                 onFixClick = onOpenPermissions
             )
             Spacer(Modifier.height(12.dp))

@@ -10,6 +10,7 @@ import android.os.Process
 import android.provider.Settings
 import android.view.accessibility.AccessibilityManager
 import androidx.core.content.ContextCompat
+import com.reelguard.app.BuildConfig
 import com.reelguard.app.core.model.PermissionSnapshot
 import com.reelguard.app.service.ReelGuardAccessibilityService
 
@@ -35,6 +36,7 @@ object PermissionHelper {
     }
 
     fun hasAccessibilityPermission(context: Context): Boolean {
+        if (BuildConfig.IS_LITE) return false
         val am = context.getSystemService(Context.ACCESSIBILITY_SERVICE) as AccessibilityManager
         val enabled = am.getEnabledAccessibilityServiceList(AccessibilityServiceInfo.FEEDBACK_ALL_MASK)
         val expectedPkg = context.packageName
@@ -46,6 +48,7 @@ object PermissionHelper {
     }
 
     fun hasOverlayPermission(context: Context): Boolean {
+        if (BuildConfig.IS_LITE) return false
         return Settings.canDrawOverlays(context)
     }
 
@@ -65,7 +68,8 @@ object PermissionHelper {
             hasUsageStats = hasUsageStatsPermission(context),
             hasAccessibility = hasAccessibilityPermission(context),
             hasOverlay = hasOverlayPermission(context),
-            hasNotifications = hasNotificationPermission(context)
+            hasNotifications = hasNotificationPermission(context),
+            isLiteEdition = BuildConfig.IS_LITE
         )
     }
 

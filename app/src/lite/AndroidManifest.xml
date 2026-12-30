@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Remove overlay permission in Lite edition for Play Protect compatibility -->
+    <uses-permission
+        android:name="android.permission.SYSTEM_ALERT_WINDOW"
+        tools:node="remove" />
+
+    <application>
+        <!-- Remove AccessibilityService entirely in Lite edition -->
+        <service
+            android:name=".service.ReelGuardAccessibilityService"
+            tools:node="remove" />
+    </application>
+
+</manifest>
