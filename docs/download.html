@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Download Pacehold Beta — Android (v1.0.1)</title>
-  <meta name="description" content="Download Pacehold v1.0.1 beta APKs for Android 10+. 100% offline, zero ads, zero internet permission." />
+  <title>Download Pacehold Beta — Android (v1.0.2)</title>
+  <meta name="description" content="Download Pacehold v1.0.2 beta APKs for Android 10+. 100% offline, zero ads, zero internet permission. UPI & Play Protect-safe Lite edition recommended for India." />
   <style>
     :root {
       --bg: #0D1115;
@@ -17,6 +17,7 @@
       --accent: #6CC4AE;
       --accent-dim: #162C27;
       --amber: #D99B43;
+      --rose: #D16B73;
     }
     * { box-sizing: border-box; }
     body {
@@ -73,7 +74,11 @@
     .note {
       background: var(--elevated); border: 1px solid var(--border);
       border-left: 3px solid var(--amber); border-radius: 12px;
-      padding: 14px 16px; font-size: 13px; color: var(--muted); margin-top: 18px;
+      padding: 14px 16px; font-size: 13px; color: var(--muted); margin-top: 14px;
+    }
+    .note.rose {
+      background: #231518; border-color: rgba(209, 107, 115, 0.35);
+      border-left: 3px solid var(--rose);
     }
     code { color: var(--text); background: #1C242D; padding: 1px 5px; border-radius: 5px; font-size: 12.5px; }
     footer {
@@ -94,7 +99,7 @@
         </svg>
       </div>
       <div>
-        <h1>Pacehold Beta (v1.0.1)</h1>
+        <h1>Pacehold Beta (v1.0.2)</h1>
         <div class="tagline">Hold your pace. Keep your day.</div>
       </div>
     </div>
@@ -102,29 +107,30 @@
     <p class="lead">Direct download page for beta testers on Android 10–16 (API 29–36). Compact (~3 MB) R8-optimized APKs, no login, zero ads, and <strong>zero <code>INTERNET</code> permission</strong>.</p>
 
     <div class="badges">
-      <span class="badge">v1.0.1 Beta</span>
+      <span class="badge">v1.0.2 Beta</span>
       <span class="badge">~3 MB Optimized</span>
       <span class="badge">Zero INTERNET</span>
-      <span class="badge">Android 10+</span>
+      <span class="badge">UPI &amp; Play Protect-Safe Lite</span>
     </div>
 
     <div class="card">
-      <h2>What's New in v1.0.1</h2>
+      <h2>What's New in v1.0.2 — Payment Safety &amp; Least Privilege</h2>
       <ul>
-        <li><strong>Usage History Summary Tab:</strong> Replaces long repetitive event lists with grouped per-day, per-app summary cards.</li>
-        <li><strong>Honest Estimated Time Saved:</strong> Rapid repeated retries within 10 minutes count as <strong>1 resisted impulse</strong> (override episodes excluded). Default <strong>10–15m</strong> per resisted impulse — customizable to 5–10m, 10–15m, or 15–20m.</li>
-        <li><strong>In-Place Upgrade:</strong> Installs right over v1.0.0 beta without losing your history, limits, or PIN.</li>
+        <li><strong>Permanent UPI &amp; Banking Exemptions:</strong> Google Pay, PhonePe, Paytm, BHIM, CRED, HDFC, ICICI, SBI, Axis, Kotak, PNB, BoB, IDFC, MobiKwik, Freecharge, Navi, and Slice are permanently exempted from inspection or blocking.</li>
+        <li><strong>Tightened AccessibilityService Flags:</strong> Removed extra window/non-important-view flags — now uses minimal <code>flagReportViewIds</code> only (no cross-window access, no gesture injection).</li>
+        <li><strong>In-App UPI / Google Pay Notice &amp; Quick Shortcut:</strong> Clear warning inside Permission Setup and Settings with a one-tap shortcut to manage Accessibility before payments.</li>
+        <li><strong>In-Place Upgrade:</strong> Installs right over v1.0.0 / v1.0.1 beta without losing your history, limits, or PIN.</li>
       </ul>
     </div>
 
     <div class="card primary">
       <div class="card-top">
-        <h2>Pacehold Lite — Recommended Easy Install</h2>
-        <span class="tag">Play Protect-Safe</span>
+        <h2>Pacehold Lite — Recommended for India &amp; UPI Users</h2>
+        <span class="tag">Play Protect &amp; UPI-Safe</span>
       </div>
-      <p>Installs smoothly with <strong>Google Play Protect ON</strong> (no AccessibilityService or Overlay permissions). Best for testing screen time tracking, daily limits, notifications, PIN security, grouped history summaries, stats, streaks, and manual Shorts/Reels logging.</p>
-      <a class="btn" href="downloads/Pacehold-Lite-v1.0.1-beta.apk" download>Download Pacehold Lite v1.0.1 (2.9 MB)</a>
-      <div class="meta">Package: com.pacehold.app.lite · SHA-256: ede4ca4e5b025d85395d35899dc8d4f38b7f9a2ee3fd3ca02a2e6098d3b8e36e</div>
+      <p>Installs smoothly with <strong>Google Play Protect ON</strong> and works seamlessly with <strong>Google Pay, PhonePe, Paytm, and banking apps</strong> because it removes <code>AccessibilityService</code> and Overlay permissions completely. Includes full screen time tracking, daily limits, alerts, PIN security, grouped history summaries, stats, streaks, and manual Shorts/Reels logging.</p>
+      <a class="btn" href="downloads/Pacehold-Lite-v1.0.2-beta.apk" download>Download Pacehold Lite v1.0.2 (2.9 MB)</a>
+      <div class="meta">Package: com.pacehold.app.lite · SHA-256: 665eddafb2921f3c7ebacb4bdaaeebb251d6b81c8740acb8bdaea6a5327b7e55</div>
     </div>
 
     <div class="card">
@@ -133,19 +139,24 @@
         <span class="tag warn">Uses AccessibilityService</span>
       </div>
       <p>Includes everything in Lite <strong>plus</strong> best-effort automatic YouTube Shorts / Instagram Reels detection, Mode B short-video-only interruption, Mode A whole-app blocking, and the breathing cooldown restriction screen.</p>
-      <a class="btn outline" href="downloads/Pacehold-Full-v1.0.1-beta.apk" download>Download Pacehold Full v1.0.1 (3.0 MB)</a>
-      <div class="meta">Package: com.pacehold.app · SHA-256: ee85288936732245c40e57c3931cfc4d531f4043d093505c7fdff5451a17006c</div>
+      <a class="btn outline" href="downloads/Pacehold-Full-v1.0.2-beta.apk" download>Download Pacehold Full v1.0.2 (3.0 MB)</a>
+      <div class="meta">Package: com.pacehold.app · SHA-256: ccda8dd54ec5d74f5843de9525200feeb5a4ec3c7b00b2121af14da4e790cc43</div>
+      <div class="note rose">
+        <strong>Important Google Pay / UPI Warning (India):</strong> Pacehold has zero <code>INTERNET</code> permission and never reads payment apps, <em>but</em> Google Pay India blocks payments whenever it detects a sideloaded/unverified app with <code>AccessibilityService</code> turned ON (<em>"Payments blocked for safety"</em>). If you use Google Pay daily, install <strong>Pacehold Lite</strong> above. If you already enabled Full and payments stop:<br />
+        1. Open <strong>Settings → Accessibility → Downloaded apps → Pacehold → OFF</strong><br />
+        2. <strong>Restart your phone</strong> and retry your payment (no need to uninstall).
+      </div>
       <div class="note">
-        <strong>Sideload note (India / Play Protect):</strong> Google Play Protect blocks sideloaded APKs outside the Play Store that include <code>AccessibilityService</code>. Install <strong>Pacehold Full</strong> via USB ADB (<code>adb install -r Pacehold-Full-v1.0.1-beta.apk</code>), or temporarily pause Play Protect only while installing and turn it back ON immediately afterward.
+        <strong>Sideload note (Play Protect):</strong> Google Play Protect also flags sideloaded APKs outside the Play Store that include <code>AccessibilityService</code>. Install <strong>Pacehold Full</strong> via USB ADB (<code>adb install -r Pacehold-Full-v1.0.2-beta.apk</code>), or temporarily pause Play Protect only while installing and turn it back ON immediately afterward.
       </div>
     </div>
 
     <div class="card">
       <h2>How to Test &amp; Send Feedback</h2>
       <ol>
-        <li>Download and install (or upgrade right over v1.0.0 beta).</li>
+        <li>Install <strong>Pacehold Lite</strong> (recommended for daily UPI users) or <strong>Pacehold Full</strong> (dedicated test device / ADB).</li>
         <li>Open <strong>History → Summary</strong> to see grouped per-app impulse cards and tune your average session assumption (5–10m, 10–15m, or 15–20m).</li>
-        <li>Send feedback (phone model + Android version) to <a href="mailto:abhishekzirange@gmail.com?subject=Pacehold%20v1.0.1%20Feedback" style="color:#6CC4AE;">abhishekzirange@gmail.com</a>.</li>
+        <li>Send feedback (phone model + Android version + whether you use Lite or Full) to <a href="mailto:abhishekzirange@gmail.com?subject=Pacehold%20v1.0.2%20Feedback" style="color:#6CC4AE;">abhishekzirange@gmail.com</a>.</li>
       </ol>
       <p><strong>Beta signing note:</strong> Signed with a temporary Android Debug test key for pre-Play-Store testing. Uninstall the beta before installing the final Google Play release.</p>
     </div>

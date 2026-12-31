@@ -59,6 +59,26 @@ object TrackedApps {
         "com.android.inputmethod",
         "com.google.android.inputmethod",
         "com.samsung.android.honeyboard",
+        // Major UPI, payment & banking apps (never inspect or block)
+        "com.google.android.apps.nbu.paisa.user", // Google Pay (India)
+        "com.google.android.apps.walletnfcrel",   // Google Wallet
+        "com.phonepe.app",                        // PhonePe
+        "net.one97.paytm",                        // Paytm
+        "in.org.npci.upiapp",                     // BHIM UPI
+        "com.dreamplug.androidapp",               // CRED
+        "com.mobikwik_new",                       // MobiKwik
+        "com.freecharge.android",                 // Freecharge
+        "com.naviapp",                            // Navi
+        "com.sliceit.android",                    // Slice
+        "com.csam.icici.bank.imobile",            // ICICI iMobile
+        "com.snapwork.hdfc",                      // HDFC Bank
+        "com.sbi.lotusintouch",                   // YONO SBI
+        "com.sbi.SBIFreedomPlus",                 // YONO Lite SBI
+        "com.axis.mobile",                        // Axis Mobile
+        "com.msf.kbank.mobile",                   // Kotak Mobile Banking
+        "com.fss.pnbpsp",                         // PNB One
+        "com.bob.app",                            // bob World
+        "com.idfcbank.mb",                        // IDFC FIRST Bank
         "com.pacehold.app",
         "com.pacehold.app.lite",
         "com.reelguard.app"

@@ -46,7 +46,7 @@ Pacehold is an offline digital wellbeing and self-imposed screen time control ap
 1) Foreground window transitions into apps the user explicitly chose to limit.
 2) Supported short-video interface signals (view resource IDs, window class names, and vertical scroll events) inside YouTube, Instagram, Facebook, and TikTok so users can limit Shorts/Reels without blocking normal videos or DMs.
 
-When a user's configured daily limit is reached, Pacehold executes GLOBAL_ACTION_BACK (for Mode B short-video-only limits) and/or launches its own cooldown and PIN restriction screen. Emergency calling, dialers, System UI, and Android Settings are permanently exempted.
+When a user's configured daily limit is reached, Pacehold executes GLOBAL_ACTION_BACK (for Mode B short-video-only limits) and/or launches its own cooldown and PIN restriction screen. The service uses minimal least-privilege flags (flagReportViewIds only; no cross-window or gesture injection), and permanently exempts emergency calling, dialers, System UI, Android Settings, and major UPI/banking/payment apps.
 
 Pacehold does not request android.permission.INTERNET, displays a prominent in-app AccessibilityService disclosure with explicit Accept / Not Now consent before opening Android Accessibility Settings, and processes all signals strictly in memory/local Room database on-device without collecting, storing off-device, or sharing personal data.
 ```

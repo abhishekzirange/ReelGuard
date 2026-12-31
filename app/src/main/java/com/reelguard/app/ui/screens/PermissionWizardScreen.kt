@@ -126,6 +126,14 @@ fun PermissionWizardScreen(
                 actionLabel = if (accessibilityDisclosureAccepted) "Open Accessibility Settings" else "Review Disclosure & Enable",
                 onAction = { showAccessibilityDisclosure = true }
             )
+            Spacer(Modifier.height(8.dp))
+            RgCard(backgroundColor = RgColors.WarningAmberDim, borderColor = RgColors.WarningAmber.copy(alpha = 0.45f)) {
+                Text(
+                    "UPI / Google Pay notice (India): Pacehold never reads or blocks payment apps, but Google Pay & some banking apps block payments when an unverified or sideloaded Accessibility Service is turned on. If a payment is blocked, turn Pacehold Accessibility OFF and restart your phone — or use Pacehold Lite for zero Accessibility permissions.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = RgColors.TextPrimary
+                )
+            }
         }
 
         Spacer(Modifier.height(12.dp))
@@ -191,7 +199,7 @@ fun PermissionWizardScreen(
         Spacer(Modifier.height(12.dp))
         Text(
             if (permissions.isLiteEdition) {
-                "Pacehold Lite excludes AccessibilityService and Overlay permissions for Google Play Protect compatibility. App-level tracking, limits, alerts, PIN security, history, stats, and streaks work normally; log Shorts/Reels manually."
+                "Pacehold Lite excludes AccessibilityService and Overlay permissions for Google Play Protect and UPI/banking app compatibility. App-level tracking, limits, alerts, PIN security, history, stats, and streaks work normally; log Shorts/Reels manually."
             } else {
                 "Android 13+ note: If sideloaded, Android may show \"Restricted setting\" for Accessibility. Open App Info → ⋮ menu → Allow restricted settings before enabling. Apps installed from Google Play do not require this extra step."
             },
@@ -220,7 +228,8 @@ fun PermissionWizardScreen(
                     Text(
                         "• What it accesses: Foreground app window changes, UI element resource IDs/labels on supported short-video apps (YouTube, Instagram, Facebook, TikTok), and vertical scroll events.\n" +
                             "• Why it is used: To detect when a restricted app or Shorts/Reels player opens, estimate short-video session duration, and present your cooldown/PIN restriction screen when your chosen limit is reached.\n" +
-                            "• Privacy & security: Pacehold is NOT an accessibility tool for disabilities. It NEVER reads passwords, keystrokes, private messages, banking apps, or audio. It has ZERO INTERNET permission — no data is ever collected, stored off-device, or shared.\n" +
+                            "• Privacy & security: Pacehold is NOT an accessibility tool for disabilities. It permanently exempts emergency dialers and major UPI/banking/payment apps, and NEVER reads passwords, keystrokes, private messages, payment screens, or audio. It has ZERO INTERNET permission — no data is ever collected, stored off-device, or shared.\n" +
+                            "• Payment apps note (India): Google Pay and some UPI apps may still pause payments while any unverified/sideloaded Accessibility Service is enabled. Turn it OFF and reboot if prompted.\n" +
                             "• User control: You can revoke this permission anytime in Android Settings.",
                         style = MaterialTheme.typography.bodySmall,
                         color = RgColors.TextSecondary

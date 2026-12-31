@@ -30,12 +30,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.reelguard.app.core.model.PermissionSnapshot
 import com.reelguard.app.core.time.DateResetCalculator
 import com.reelguard.app.data.db.MonitoredAppEntity
 import com.reelguard.app.data.prefs.AppPreferences
+import com.reelguard.app.data.usage.PermissionHelper
 import com.reelguard.app.ui.components.RgCard
 import com.reelguard.app.ui.components.SectionLabel
 import com.reelguard.app.ui.components.StatusPill
@@ -67,6 +69,7 @@ fun SettingsScreen(
     var showAppPicker by remember { mutableStateOf(false) }
     var showOemGuide by remember { mutableStateOf(false) }
     var showProPreview by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     Column(
         modifier = Modifier
@@ -214,6 +217,44 @@ fun SettingsScreen(
                 prefs.fallbackWhenDetectionWeak,
                 subtitle = "Enable if an Instagram or YouTube update prevents reliable Shorts/Reels screen detection."
             ) { onSetFallbackWhenWeak(it) }
+        }
+        Spacer(Modifier.height(10.dp))
+        RgCard(
+            backgroundColor = if (permissions.isLiteEdition || !permissions.hasAccessibility) RgColors.AccentTealDim else RgColors.WarningAmberDim,
+            borderColor = if (permissions.isLiteEdition || !permissions.hasAccessibility) RgColors.AccentTeal.copy(alpha = 0.4f) else RgColors.WarningAmber.copy(alpha = 0.45f)
+        ) {
+            if (permissions.isLiteEdition) {
+                Text("UPI / Google Pay Safe (Lite Edition)", style = MaterialTheme.typography.titleMedium, color = RgColors.AccentTeal)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Pacehold Lite excludes AccessibilityService completely, so it will not trigger Google Pay or banking app payment blocks.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = RgColors.TextSecondary
+                )
+            } else {
+                Text(
+                    if (permissions.hasAccessibility) "UPI / Google Pay Notice (Accessibility ON)" else "UPI / Google Pay Safe (Accessibility OFF)",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = if (permissions.hasAccessibility) RgColors.WarningAmber else RgColors.AccentTeal
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Major UPI and banking apps are permanently exempted. However, if Google Pay shows \"Payments blocked for safety\" for a sideloaded/unverified Accessibility Service, turn Pacehold Accessibility OFF and restart your phone.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = RgColors.TextSecondary
+                )
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(
+                    onClick = { context.startActivity(PermissionHelper.accessibilityIntent()) },
+                    shape = RoundedCornerShape(10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        if (permissions.hasAccessibility) "Manage / Turn Off Accessibility" else "Open Accessibility Settings",
+                        color = RgColors.TextPrimary
+                    )
+                }
+            }
         }
 
         Spacer(Modifier.height(16.dp))
